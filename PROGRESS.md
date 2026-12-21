@@ -1,6 +1,7 @@
 # Progress
 
-- Current stage — Stage 9.3 complete. Next is Stage 9.4 — Hero typography polish.
+- Current stage — Stage 9.5 — Portrait quality assessment.
+- Stage 9.4 — Applied a static off-white-to-silver gradient to the hero name, repeating it per line on smaller screens. Preserved typography metrics, layout, text selection and a readable solid-color fallback, including in forced-colors mode.
 - Stage 9.3 — Added localized pointer-responsive deformation and a depth-weighted orange reflection that follows the pointer across the hero surface. The renderer caches geometry, redraws only affected areas during motion and stops requesting frames once the surface settles. The surface stays static for touch input and users who prefer reduced motion. Initial external JavaScript transfer for the production build measured 149,583 bytes at 1440 × 900, DPR 1, with Chrome’s cache disabled.
 - Stage 9.2 — Added a responsive, static mathematical dot surface rendered with Canvas 2D and atmospheric CSS lighting behind the hero and transparent header. Preserved keyboard accessibility, the JavaScript-free fallback, sticky navigation and existing layout across all six tested viewport sizes. Initial external JavaScript transfer for the production build measured 148,596 bytes at 1440 × 900, DPR 1, with Chrome’s cache disabled.
 - Stage 8.7 — Added a floating Back to top button that shares the footer action and hides near other controls. Verified keyboard navigation, footer handoff and scrolling at 320, 390, 768 and 1440px. Confirmed the production icon metadata serves the approved SVG unchanged.
