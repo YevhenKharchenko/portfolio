@@ -110,7 +110,7 @@ export const projects = [
       width: 1440,
       smallerWidths: [480, 832],
       height: 900,
-      alt: "E-Pharmacy login screen with email and password fields and a green Log in button.",
+      alt: "E-Pharmacy products table with a name filter, stock levels, suppliers, prices, and edit and delete controls.",
     },
     links: {
       live: "https://admin-dashboard-orcin-seven.vercel.app/",

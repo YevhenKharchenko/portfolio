@@ -1,6 +1,9 @@
 # Progress
 
-- Current stage — Stage 9.5 — Portrait quality assessment.
+- Current stage — Stage 9.6.2 complete. Next is Stage 9.7 — Creative quality and performance audit.
+- Stage 9.6.2 — Replaced the temporary Admin Dashboard login preview with an authenticated screenshot of the Products page and updated the alt text. Retained the current AquaTrack presentation, including the mobile overlay on larger screens.
+- Stage 9.6 — Optional audio rejected. No audio will be added.
+- Stage 9.5 — Completed the portrait quality assessment. Retained the original monochrome photograph and existing image styling without changes.
 - Stage 9.4 — Applied a static off-white-to-silver gradient to the hero name, repeating it per line on smaller screens. Preserved typography metrics, layout, text selection and a readable solid-color fallback, including in forced-colors mode.
 - Stage 9.3 — Added localized pointer-responsive deformation and a depth-weighted orange reflection that follows the pointer across the hero surface. The renderer caches geometry, redraws only affected areas during motion and stops requesting frames once the surface settles. The surface stays static for touch input and users who prefer reduced motion. Initial external JavaScript transfer for the production build measured 149,583 bytes at 1440 × 900, DPR 1, with Chrome’s cache disabled.
 - Stage 9.2 — Added a responsive, static mathematical dot surface rendered with Canvas 2D and atmospheric CSS lighting behind the hero and transparent header. Preserved keyboard accessibility, the JavaScript-free fallback, sticky navigation and existing layout across all six tested viewport sizes. Initial external JavaScript transfer for the production build measured 148,596 bytes at 1440 × 900, DPR 1, with Chrome’s cache disabled.
@@ -19,5 +22,4 @@
 - Project data — Added six ordered projects in `src/data/projects.ts` with three featured entries, labeled repository links and an optional mobile preview for AquaTrack.
 - Completed milestones — Design system, responsive header, static hero and five audit fixes covering text scaling, sticky offsets, skip navigation, theme color and touch targets.
 - Project research — Reviewed six projects and prepared seven verified WebP previews in `public/images/projects/`. Original PNGs remain outside the repository.
-- Pending replacement — Replace the temporary Admin Dashboard login preview with an authenticated overview when available.
 - After deployment — Add the live portfolio URL to the resume PDF.
