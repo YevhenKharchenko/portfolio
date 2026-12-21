@@ -1,7 +1,63 @@
+.section {
+  --hero-bottom: clamp(3rem, 10svh, 7rem);
+  position: relative;
+  isolation: isolate;
+}
+
+.section::before {
+  --pool: 91% -3%;
+  --source: 123% -24vw;
+  --falloff: 76% 65%;
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--header-offset, var(--header-height))) 0 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    conic-gradient(
+      at var(--source),
+      transparent 201deg,
+      rgb(245 247 255 / 4%) 210deg,
+      transparent 217deg,
+      rgb(245 247 255 / 4%) 222deg,
+      rgb(245 247 255 / 9%) 228deg,
+      rgb(245 247 255 / 1%) 235deg,
+      rgb(245 247 255 / 5%) 241deg,
+      transparent 253deg
+    ),
+    rgb(235 237 244 / 9%);
+  mask-image: radial-gradient(
+    ellipse var(--falloff) at var(--pool),
+    black,
+    rgb(0 0 0 / 52%) 40%,
+    transparent 100%
+  );
+}
+
+@media (min-width: 48rem) {
+  .section::before {
+    --pool: 83% -6%;
+    --source: 108% -21vw;
+    --falloff: 49% 79%;
+  }
+}
+
+.surface {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  inline-size: 100%;
+  block-size: min(
+    var(--hero-bottom) + clamp(0px, 22vw - 110px, 15rem),
+    1.8 * var(--hero-bottom) + max(0px, 50vw - 455px),
+    3.3 * var(--hero-bottom)
+  );
+  pointer-events: none;
+}
+
 .hero {
   container-type: inline-size;
-  padding-block: clamp(2rem, min(6vw + 1rem, 9svh), 6rem)
-    clamp(3rem, 10svh, 7rem);
+  padding-block: clamp(2rem, min(6vw + 1rem, 9svh), 6rem) var(--hero-bottom);
   text-align: center;
 }
 
