@@ -15,6 +15,10 @@ html {
   font-family: var(--font-geist-sans), sans-serif;
 }
 
+:is(#work, #about, #contact) {
+  scroll-margin-top: clamp(16px, 2.5vw, 24px);
+}
+
 body {
   margin: 0;
   font-size: var(--font-body);
@@ -91,4 +95,71 @@ main:focus-visible {
   max-inline-size: calc(var(--content-width) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+.text-link {
+  transition-property: color, opacity, text-decoration-color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-hover);
+}
+
+.tactile {
+  transition-property: transform, box-shadow, color, background-color, filter;
+  transition-duration:
+    var(--duration-fast), var(--duration-fast), var(--duration-hover),
+    var(--duration-hover), var(--duration-hover);
+  transition-timing-function: var(--ease-hover);
+}
+
+.text-link.underlined {
+  text-decoration: underline transparent;
+  text-underline-offset: 0.3em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tactile:hover {
+    filter: brightness(1.05);
+  }
+
+  .text-link:hover {
+    color: var(--link-hover, var(--text-primary));
+  }
+
+  .text-link.underlined:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.tactile:active,
+.text-link:active {
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-out);
+}
+
+.text-link:active {
+  opacity: 0.8;
+}
+
+.tactile:active {
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 40%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .tactile:active {
+    transform: translateY(1px);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .arrow > :is(svg, span) {
+      transition: transform var(--duration-fast) var(--ease-hover);
+    }
+
+    .arrow:hover > :is(svg, span) {
+      transform: var(--arrow-shift, translate(2px, -2px));
+    }
+  }
 }

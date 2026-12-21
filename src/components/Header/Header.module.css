@@ -42,38 +42,34 @@
   min-width: max(44px, 2.75rem);
   color: var(--text-secondary);
   border-radius: var(--radius-sm);
-  transition: color var(--duration-fast) var(--ease-out);
   text-decoration: none;
 }
 
+.nav a[href^="#"] {
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.35em;
+}
+
+.nav a[aria-current="location"] {
+  text-decoration-color: currentColor;
+}
+
+.nav a[aria-current="location"],
 .nav a:focus-visible {
   color: var(--text-primary);
 }
 
-.nav .resume {
+.resume {
   margin-inline-start: auto;
   padding-inline: clamp(0.5rem, 2.5vw, 1rem);
   gap: var(--space-1);
   background: linear-gradient(var(--surface-elevated), var(--surface));
   border: 1px solid var(--border);
   box-shadow: var(--highlight), var(--shadow);
-  transition:
-    color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
-}
-
-.resume:active {
-  box-shadow: inset 0 2px 4px rgb(0 0 0 / 40%);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .nav a:hover {
+  .resume:hover {
     color: var(--text-primary);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .resume:active {
-    transform: translateY(1px);
   }
 }

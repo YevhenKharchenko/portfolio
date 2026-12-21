@@ -1,9 +1,20 @@
-type ProjectImage = {
+export type ProjectImage = {
   src: string;
   width: number;
+  smallerWidths: number[];
   height: number;
   alt: string;
 };
+
+export function imageSources({ src, width, smallerWidths }: ProjectImage) {
+  return [
+    ...smallerWidths.map((size) => ({
+      src: src.replace(".webp", `-${size}.webp`),
+      width: size,
+    })),
+    { src, width },
+  ];
+}
 
 export type Project = {
   id: string;
@@ -34,6 +45,7 @@ export const projects = [
     image: {
       src: "/images/projects/page-index.webp",
       width: 1425,
+      smallerWidths: [475, 855],
       height: 900,
       alt: "Page Index catalogue with search, layout filters and a grid of landing page previews.",
     },
@@ -59,12 +71,14 @@ export const projects = [
     image: {
       src: "/images/projects/aqua-track.webp",
       width: 1440,
+      smallerWidths: [480, 832],
       height: 900,
       alt: "AquaTrack welcome screen with tracker and sign-in buttons beside a photo of a woman drinking water.",
     },
     mobileImage: {
       src: "/images/projects/aqua-track-mobile.webp",
       width: 390,
+      smallerWidths: [224],
       height: 844,
       alt: "AquaTrack mobile welcome screen with tracker and sign-in buttons above a photo of a woman drinking water.",
     },
@@ -94,6 +108,7 @@ export const projects = [
     image: {
       src: "/images/projects/admin-dashboard.webp",
       width: 1440,
+      smallerWidths: [480, 832],
       height: 900,
       alt: "E-Pharmacy login screen with email and password fields and a green Log in button.",
     },
@@ -123,6 +138,7 @@ export const projects = [
     image: {
       src: "/images/projects/bee-and-hornet.webp",
       width: 960,
+      smallerWidths: [384, 720],
       height: 596,
       alt: "Ukrainian honey storefront with a honeycomb, a honey dipper and a yellow hexagonal order button.",
     },
@@ -148,6 +164,7 @@ export const projects = [
     image: {
       src: "/images/projects/petlove.webp",
       width: 960,
+      smallerWidths: [384, 720],
       height: 606,
       alt: "PetLove search filters above listings for a capuchin monkey, a Sphynx cat and a golden retriever puppy.",
     },
@@ -173,6 +190,7 @@ export const projects = [
     image: {
       src: "/images/projects/learn-lingo.webp",
       width: 960,
+      smallerWidths: [384, 720],
       height: 606,
       alt: "Learn Lingo teacher profiles with hourly rates, ratings and filters for language, level and price.",
     },

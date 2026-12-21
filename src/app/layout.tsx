@@ -24,7 +24,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={geist.variable}>
+    <html lang="en" data-scroll-behavior="smooth" className={geist.variable}>
       <body>
         <a className="skip-link" href="#main">
           Skip to main content

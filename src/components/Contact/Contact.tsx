@@ -1,3 +1,4 @@
+import { ExternalLink } from "@/components/ExternalLink";
 import { CopyEmail } from "./CopyEmail";
 import styles from "./Contact.module.css";
 
@@ -12,16 +13,26 @@ export function Contact() {
           Open to full-time opportunities and freelance projects.
         </p>
         <div className={styles.email}>
-          <a href={`mailto:${email}`}>{email}</a>
+          <a className="text-link" href={`mailto:${email}`}>
+            {email}
+          </a>
           <CopyEmail email={email} />
         </div>
         <div className={styles.social}>
-          <a href="https://github.com/YevhenKharchenko">
+          <ExternalLink
+            label="GitHub"
+            className="text-link arrow"
+            href="https://github.com/YevhenKharchenko"
+          >
             GitHub <Arrow />
-          </a>
-          <a href="https://www.linkedin.com/in/yevhen-kharchenko/">
+          </ExternalLink>
+          <ExternalLink
+            label="LinkedIn"
+            className="text-link arrow"
+            href="https://www.linkedin.com/in/yevhen-kharchenko/"
+          >
             LinkedIn <Arrow />
-          </a>
+          </ExternalLink>
         </div>
       </div>
     </section>

@@ -29,14 +29,19 @@
   --shadow: 0 4px 16px rgb(0 0 0 / 20%);
   --highlight: inset 0 1px 0 rgb(255 255 255 / 6%);
 
-  --duration-fast: 150ms;
-  --duration-normal: 250ms;
+  --duration-press: 150ms;
+  --duration-fast: 180ms;
+  --duration-hover: 200ms;
+  --duration-preview: 300ms;
+  --ease-hover: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --duration-press: 0s;
     --duration-fast: 0s;
-    --duration-normal: 0s;
+    --duration-hover: 0s;
+    --duration-preview: 0s;
   }
 }

@@ -6,11 +6,17 @@ export function Header() {
   return (
     <StickyHeader>
       <nav className={`container ${styles.nav}`} aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a className="text-link" href="#work">
+          Work
+        </a>
+        <a className="text-link" href="#about">
+          About
+        </a>
+        <a className="text-link" href="#contact">
+          Contact
+        </a>
         <a
-          className={styles.resume}
+          className={`tactile arrow ${styles.resume}`}
           href={resumeUrl}
           target="_blank"
           rel="noopener noreferrer"

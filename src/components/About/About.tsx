@@ -54,7 +54,11 @@ export function About() {
               Developed internal tools to automate repetitive development tasks.
             </li>
           </ul>
-          <a className={styles.download} href={resumeUrl} download>
+          <a
+            className={`text-link underlined arrow ${styles.download}`}
+            href={resumeUrl}
+            download
+          >
             Download resume
             <svg
               aria-hidden="true"

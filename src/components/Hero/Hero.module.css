@@ -57,9 +57,6 @@
   min-height: max(44px, 3em);
   border-radius: var(--radius-md);
   text-decoration: none;
-  transition:
-    transform var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
 }
 
 .actions svg {
@@ -68,10 +65,10 @@
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .work {
+  --arrow-shift: translateY(2px);
   padding-inline: clamp(1rem, 2vw, 1.75rem);
   color: var(--background);
   background: linear-gradient(#faf9f7, #e9e8e5);
@@ -82,36 +79,7 @@
 }
 
 .contact {
+  --link-hover: white;
   color: var(--text-primary);
   padding-inline: var(--space-1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .work:hover {
-    background: var(--text-primary);
-  }
-
-  .contact:hover {
-    color: white;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .work:hover svg {
-      transform: translateY(2px);
-    }
-
-    .contact:hover svg {
-      transform: translate(2px, -2px);
-    }
-  }
-}
-
-.actions a:active {
-  opacity: 0.85;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .actions a:active {
-    transform: translateY(1px);
-  }
 }

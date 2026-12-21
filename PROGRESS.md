@@ -1,6 +1,12 @@
 # Progress
 
-- Current stage — Stage 7.4 complete, approved resume integrated. Next stage is Interaction polish.
+- Current stage — Stage 8 complete. Next stage is Creative enhancements.
+- Stage 8.7 — Added a floating Back to top button that shares the footer action and hides near other controls. Verified keyboard navigation, footer handoff and scrolling at 320, 390, 768 and 1440px. Confirmed the production icon metadata serves the approved SVG unchanged.
+- Stage 8.6 — Verified one live destination per project in the tab order, mouse and touch previews, and Back to top in desktop and mobile Chrome. It clears the fragment, preserves query parameters and history state, focuses main, respects reduced motion and falls back to #main without JavaScript.
+- Active navigation — The sticky header tracks Work, About and Contact using section and footer observers, with a subtle underline and aria-current.
+- Interactions — Softened hover timing, added native smooth fragment scrolling and linked previews, projects and profiles to new tabs.
+- Project screenshots — Responsive WebPs are encoded directly from original PNGs and served without recompression. See README.md for regeneration.
+- Tactile interactions ? Shared press, link and arrow styles respect reduced motion. Copy feedback crossfades icons and reserves room for wrapped errors.
 - Resume — The header opens the approved PDF in a new tab. Experience downloads the same file.
 - Contact and Footer — Connected the header and Hero links, added email copying with accessible feedback, social links and a native return to the top. The copyright year updates at build time.
 - About and Experience — Added the monochrome portrait, biography and freelance experience after Selected Work. The header’s About link targets this section.
