@@ -1,3 +1,4 @@
+import { resumeUrl } from "@/data/resume";
 import { StickyHeader } from "./StickyHeader";
 import styles from "./Header.module.css";
 
@@ -8,7 +9,13 @@ export function Header() {
         <a href="#work">Work</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
-        <button className={styles.resume} type="button" disabled>
+        <a
+          className={styles.resume}
+          href={resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Resume (PDF, opens in a new tab)"
+        >
           Resume
           <svg
             aria-hidden="true"
@@ -25,7 +32,7 @@ export function Header() {
               strokeLinejoin="round"
             />
           </svg>
-        </button>
+        </a>
       </nav>
     </StickyHeader>
   );
