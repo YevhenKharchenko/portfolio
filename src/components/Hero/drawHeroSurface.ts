@@ -30,11 +30,30 @@ function smooth(value: number) {
   return t * t * (3 - 2 * t);
 }
 
-export function drawHeroSurface(
+const influence = { width: 132, height: 96, displacement: 22 };
+
+type Point = {
+  x: number;
+  y: number;
+  radius: number;
+  alpha: number;
+  heat: number;
+  reflectivity: number;
+  travel: number;
+};
+
+function distanceSquared(point: Point, x: number, y: number) {
+  const dx = (point.x - x) / influence.width;
+  const dy = (point.y - y) / influence.height;
+  return dx * dx + dy * dy;
+}
+
+export function createHeroSurface(
   context: CanvasRenderingContext2D,
   width: number,
   height: number,
 ) {
+  const points: Point[] = [];
   const wide = smooth((width - 480) / 720);
   const rows = Math.round(6 + (grid.rows - 6) * wide);
   const columns = Math.ceil(width / (5 + (grid.spacing - 5) * wide));
@@ -54,6 +73,7 @@ export function drawHeroSurface(
     const fade =
       smooth(1 - Math.abs(t)) * (t < 0 ? scale : 1 + 0.27 * wide * t);
     const ridge = Math.exp(-45 * t * t);
+    const reflectivity = 0.43 + 0.43 * smooth(1 - 2 * Math.abs(t));
     const drift = 0.001 * Math.sin(5 * t);
     const fold = z * z * (t < 0 ? 0.12 : 0.93);
 
@@ -84,20 +104,78 @@ export function drawHeroSurface(
         Math.exp(-distance * distance - (14 - 4 * mobile) * reflection ** 2);
       const edge = smooth(Math.min(x, 1 - x) / edgeWidth);
       const contrast = 0.34 + 0.48 * lift + heat * 0.76 + 0.29 * ridge;
-      context.globalAlpha =
+      const alpha =
         Math.min(1, grid.opacity * fade * contrast) *
         (edge + 0.28 * (1 - mobile) * (1 - edge)) *
         smooth((height - y) / bottom);
-      context.fillStyle = colors[Math.round(heat * 32)];
-      context.beginPath();
-      context.arc(
-        x * width,
+      points.push({
+        x: x * width,
         y,
-        grid.radius * scale * (0.9 + 0.26 * heat + 0.07 * ridge),
-        0,
-        2 * Math.PI,
-      );
-      context.fill();
+        radius: grid.radius * scale * (0.9 + 0.26 * heat + 0.07 * ridge),
+        alpha,
+        heat,
+        reflectivity,
+        // Keep the lower rows in order and inside the canvas as they compress.
+        travel: Math.min(influence.displacement, (height - y) * 0.36),
+      });
     }
   }
+
+  function near(x: number, y: number) {
+    return (
+      y > -influence.height &&
+      points.some(
+        (point) => point.alpha > 0.05 && distanceSquared(point, x, y) < 1,
+      )
+    );
+  }
+
+  // Redraw the previous and current footprint together. Align the clip with
+  // backing pixels so fractional device scales cannot leave a seam.
+  const pixelScale = context.canvas.width / width;
+  let initialized = false;
+  let previousX: number | undefined;
+  function draw(x = 0, y = 0, strength = 0) {
+    let left = 0;
+    let right = width;
+    const partial = initialized && strength > 0;
+    if (partial) {
+      const padding = influence.width + 2;
+      left =
+        Math.floor((Math.min(previousX ?? x, x) - padding) * pixelScale) /
+        pixelScale;
+      right =
+        Math.ceil((Math.max(previousX ?? x, x) + padding) * pixelScale) /
+        pixelScale;
+      context.save();
+      context.beginPath();
+      context.rect(left, 0, right - left, height);
+      context.clip();
+    }
+    previousX = strength ? x : undefined;
+    context.clearRect(0, 0, width, height);
+    for (const point of points) {
+      if (point.x < left - 2 || point.x > right + 2) continue;
+      let offset = 0;
+      let light = 0;
+      if (strength && Math.abs(point.x - x) < influence.width) {
+        const distance = distanceSquared(point, x, y);
+        const falloff = Math.max(0, 1 - distance);
+        offset = strength * point.travel * falloff ** 3;
+        // A narrower reflection follows the ridge inside the deformed area.
+        light =
+          strength * point.reflectivity * Math.max(0, 1 - 1.65 * distance) ** 2;
+      }
+      const heat = point.heat + (1 - point.heat) * light;
+      context.globalAlpha = point.alpha * (1 + light * (1 - point.alpha));
+      context.fillStyle = colors[Math.round(heat * 32)];
+      context.beginPath();
+      context.arc(point.x, point.y + offset, point.radius, 0, 2 * Math.PI);
+      context.fill();
+    }
+    if (partial) context.restore();
+    initialized = true;
+  }
+
+  return { near, draw };
 }
