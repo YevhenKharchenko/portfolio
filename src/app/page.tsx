@@ -1,7 +1,9 @@
+import { Hero } from "@/components/Hero/Hero";
+
 export default function Home() {
   return (
-    <main>
-      <h1>Yevhen Kharchenko — Full-Stack Developer</h1>
+    <main id="main" tabIndex={-1}>
+      <Hero />
     </main>
   );
 }

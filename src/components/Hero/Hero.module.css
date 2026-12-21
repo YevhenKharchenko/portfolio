@@ -1,0 +1,117 @@
+.hero {
+  container-type: inline-size;
+  padding-block: clamp(2rem, min(6vw + 1rem, 9svh), 6rem)
+    clamp(3rem, 10svh, 7rem);
+  text-align: center;
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--text-secondary);
+  font-size: clamp(var(--font-small), 0.8rem + 0.3vw, 1.0625rem);
+  font-weight: 500;
+}
+
+.role::before {
+  content: "";
+  width: 2em;
+  height: 2px;
+  background: var(--accent);
+}
+
+.hero h1 {
+  margin-top: clamp(1rem, 2vw, 1.75rem);
+  /* Keep the surname intact when space permits, with a scalable minimum. */
+  font-size: min(var(--font-hero), max(2rem, 17cqi));
+  overflow-wrap: anywhere;
+}
+
+.description {
+  max-width: 46ch;
+  margin: clamp(1rem, 1.5vw, 1.5rem) auto 0;
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 0.875rem + 0.55vw, 1.375rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3) clamp(1rem, 3vw, 2.75rem);
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  font-size: clamp(var(--font-small), 0.8125rem + 0.3vw, 1.0625rem);
+  font-weight: 500;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: max(44px, 3em);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.actions svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.work {
+  padding-inline: clamp(1rem, 2vw, 1.75rem);
+  color: var(--background);
+  background: linear-gradient(#faf9f7, #e9e8e5);
+  border: 1px solid rgb(255 255 255 / 65%);
+  box-shadow:
+    inset 0 1px white,
+    var(--shadow);
+}
+
+.contact {
+  color: var(--text-primary);
+  padding-inline: var(--space-1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work:hover {
+    background: var(--text-primary);
+  }
+
+  .contact:hover {
+    color: white;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .work:hover svg {
+      transform: translateY(2px);
+    }
+
+    .contact:hover svg {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.actions a:active {
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .actions a:active {
+    transform: translateY(1px);
+  }
+}

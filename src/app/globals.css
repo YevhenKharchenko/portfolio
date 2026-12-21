@@ -1,0 +1,94 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  --header-height: clamp(3.75rem, 3rem + 3vw, 4.5rem);
+  scroll-padding-top: var(--header-offset, var(--header-height));
+  color-scheme: dark;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+body {
+  margin: 0;
+  font-size: var(--font-body);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+:where(h1, h2, h3, h4, h5, h6, p, figure, blockquote) {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-weight: var(--weight-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--font-hero);
+  line-height: 1.08;
+  letter-spacing: var(--tracking-hero);
+}
+
+h2 {
+  font-size: var(--font-section);
+  line-height: 1.2;
+}
+
+small {
+  font-size: var(--font-small);
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(img, video, canvas, svg) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 2;
+  inset: var(--space-3) var(--space-3) auto;
+  width: fit-content;
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+main:focus-visible {
+  outline-offset: -2px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+.container {
+  max-inline-size: calc(var(--content-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}

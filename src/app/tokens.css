@@ -1,0 +1,42 @@
+:root {
+  --background: #08090a;
+  --surface: #111214;
+  --surface-elevated: #18191b;
+  --text-primary: #f5f5f5;
+  --text-secondary: #a1a1aa;
+  --accent: #ff6b35;
+  --border: rgb(255 255 255 / 10%);
+
+  --font-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --font-small: 0.875rem;
+  --font-hero: clamp(2.75rem, 1.96rem + 3.93vw, 5.5rem);
+  --font-section: clamp(1.75rem, 1.5rem + 1.25vw, 2.5rem);
+  --weight-heading: 550;
+  --tracking-hero: -0.045em;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --section-spacing: clamp(4rem, 2rem + 8vw, 9rem);
+  --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  --content-width: 75rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --shadow: 0 4px 16px rgb(0 0 0 / 20%);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 6%);
+
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0s;
+    --duration-normal: 0s;
+  }
+}

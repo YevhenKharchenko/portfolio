@@ -1,6 +1,6 @@
 # Progress
 
-- Current stage — Stage 1, project initialization.
-- Completed milestones — App Router scaffold, toolchain, minimal homepage and project documentation.
-- Next stage — Stage 2, design system, typography and global styles.
-- Outstanding blockers or decisions — None for Stage 1.
+- Current stage — Stage 4.2 complete, UI audit resolution.
+- Completed milestones — Design system, responsive header, static hero and five audit fixes covering text scaling, sticky offsets, skip navigation, theme color and touch targets.
+- Next stage — Stage 5, project research and selection.
+- Outstanding blockers or decisions — Resume awaits the PDF. Work, About and Contact links await their sections.
