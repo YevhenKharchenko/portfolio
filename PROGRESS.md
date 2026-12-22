@@ -1,6 +1,8 @@
 # Progress
 
-- Current stage — Stage 10.1 (Professional content, recruiter experience and SEO) complete. Next is Stage 10.2 — Accessibility, responsive behavior and cross-browser verification.
+- Current stage — Stage 10.3 complete. Stage 11 — Deployment is next.
+- Stage 10.3 — No publication blockers found in the Next.js and npm configuration, ignore rules or source checks for debug code and placeholders. At review, main was five commits ahead of the local origin/main reference. Include the six approved uncommitted implementation changes and this log when publishing to GitHub for Vercel. PORTFOLIO_ORIGIN is the only application environment variable and enables absolute social image URLs.
+- Stage 10.2 — Accessibility, responsive and cross-browser review complete. Stage 10.2.1 corrections approved for oversized headers, navigation and email copying without JavaScript, and duplicate Back to top keyboard stops.
 - Stage 10.1.1 — Approved the revised Page Index, Experience and Bee and Hornet copy, Admin Dashboard demo credentials note and search description.
 - Stages 10.1.2–10.1.3 — Approved Candidate B (1200 × 630 PNG) as the shared Open Graph and Twitter large-card image at `public/social-preview.png`. Both cards reuse the page title and description. Image tags are omitted until the production origin is configured.
 - Stage 9.7 — The creative implementation and production performance audit passed independent review. Controlled tests did not reproduce the severe startup slowdown or show a consistent benefit from disabling the canvas. Retained the existing initialization.

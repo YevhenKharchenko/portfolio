@@ -14,8 +14,9 @@ export function StickyHeader({ children }: { children: ReactNode }) {
     });
     observer.observe(marker.current!);
     const root = document.documentElement;
+    const element = header.current!;
     const links = Array.from(
-      header.current!.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'),
+      element.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'),
     );
     const sections = links.map((link) => document.querySelector(link.hash)!);
     const visible = new Set<Element>();
@@ -39,7 +40,12 @@ export function StickyHeader({ children }: { children: ReactNode }) {
       readingLine?.disconnect();
       visible.clear();
       const gap = parseFloat(getComputedStyle(sections[0]).scrollMarginTop);
-      const offset = Math.ceil(headerHeight + gap);
+      // Leave at least two thirds of the viewport for reading and focus.
+      const sticky = headerHeight > 0 && headerHeight <= window.innerHeight / 3;
+      const stickyHeight = sticky ? headerHeight : 0;
+      element.toggleAttribute("data-sticky", sticky);
+      root.style.setProperty("--sticky-offset", `${stickyHeight}px`);
+      const offset = Math.ceil(stickyHeight + gap);
       // Allow two pixels for fractional header heights and anchor rounding.
       const bottom = Math.max(0, window.innerHeight - offset - 2);
       readingLine = new IntersectionObserver(
@@ -67,10 +73,11 @@ export function StickyHeader({ children }: { children: ReactNode }) {
     window.addEventListener("resize", observeSections);
     const resize = new ResizeObserver(([entry]) => {
       headerHeight = entry.borderBoxSize[0].blockSize;
-      observeSections();
+      // Hero lighting extends behind the full header in either mode.
       root.style.setProperty("--header-offset", `${headerHeight}px`);
+      observeSections();
     });
-    resize.observe(header.current!, { box: "border-box" });
+    resize.observe(element, { box: "border-box" });
 
     return () => {
       observer.disconnect();
@@ -79,6 +86,8 @@ export function StickyHeader({ children }: { children: ReactNode }) {
       end.disconnect();
       window.removeEventListener("resize", observeSections);
       current?.removeAttribute("aria-current");
+      element.removeAttribute("data-sticky");
+      root.style.removeProperty("--sticky-offset");
       root.style.removeProperty("--header-offset");
     };
   }, []);

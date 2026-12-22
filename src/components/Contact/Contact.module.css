@@ -66,6 +66,10 @@
   cursor: pointer;
 }
 
+.copy:disabled {
+  visibility: hidden;
+}
+
 .contact svg {
   fill: none;
   stroke: currentColor;

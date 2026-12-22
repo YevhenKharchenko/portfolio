@@ -8,11 +8,18 @@
 
 html {
   --header-height: clamp(3.75rem, 3rem + 3vw, 4.5rem);
-  scroll-padding-top: var(--header-offset, var(--header-height));
+  /* Reserve space for fragment navigation before hydration measures the header. */
+  scroll-padding-top: var(--sticky-offset, var(--header-height));
   color-scheme: dark;
   background: var(--background);
   color: var(--text-primary);
   font-family: var(--font-geist-sans), sans-serif;
+}
+
+@media (scripting: none) {
+  html {
+    scroll-padding-top: 0;
+  }
 }
 
 :is(#work, #about, #contact) {

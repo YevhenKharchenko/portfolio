@@ -68,6 +68,7 @@ export function BackToTop() {
       <span className={styles.floating} ref={floating} inert={!visible}>
         <button
           type="button"
+          tabIndex={-1}
           className={`tactile ${styles.top}`}
           onClick={returnToTop}
           aria-label="Back to top"

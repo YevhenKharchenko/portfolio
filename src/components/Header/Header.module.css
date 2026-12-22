@@ -7,18 +7,22 @@
 }
 
 .header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 1;
 }
 
-.header[data-scrolled="true"] {
+.header[data-sticky] {
+  position: sticky;
+  top: 0;
+}
+
+.header[data-sticky][data-scrolled="true"] {
   background: var(--background);
   box-shadow: inset 0 -1px var(--border);
 }
 
 @supports (backdrop-filter: blur(1px)) {
-  .header[data-scrolled="true"] {
+  .header[data-sticky][data-scrolled="true"] {
     background: color-mix(in srgb, var(--background) 85%, transparent);
     backdrop-filter: blur(12px);
   }

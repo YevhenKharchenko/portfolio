@@ -6,6 +6,7 @@ import styles from "./Contact.module.css";
 const failure = "Copy failed. Select the email manually.";
 
 export function CopyEmail({ email }: { email: string }) {
+  const [button, setButton] = useState<HTMLButtonElement | null>(null);
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<number | undefined>(undefined);
 
@@ -26,8 +27,10 @@ export function CopyEmail({ email }: { email: string }) {
   return (
     <>
       <button
+        ref={setButton}
         className={`tactile ${styles.copy}`}
         type="button"
+        disabled={!button}
         aria-label="Copy email address"
         onClick={copy}
       >
