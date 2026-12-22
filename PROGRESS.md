@@ -1,6 +1,10 @@
 # Progress
 
-- Current stage — Stage 9.6.2 complete. Next is Stage 9.7 — Creative quality and performance audit.
+- Current stage — Stage 9 (Creative enhancements) complete. Next is Stage 10 — Final pre-release audit.
+- Stage 9.7 — The creative implementation and production performance audit passed independent review. Controlled tests did not reproduce the severe startup slowdown or show a consistent benefit from disabling the canvas. Retained the existing initialization.
+- Responsive previews — Added Page Index 760w and 1140w and AquaTrack 1088w, bringing seven previews to 23 WebP variants. Page Index transfer fell from 105,338 to 86,873 bytes at Lighthouse mobile dimensions.
+- Final Lighthouse mobile medians — Performance 94, Accessibility, Best Practices and SEO 100 each, FCP and Speed Index 917 ms, LCP 2,918 ms, TBT 107 ms and CLS 0.
+- Initial transfer — External JavaScript totaled 149,583 bytes. At DPR 1 and 2 respectively, page totals were 260,171 and 332,239 bytes at 390 × 844, and 348,029 and 540,856 bytes at 1440 × 900. Reassess the 2 s Lighthouse LCP and 500 KB desktop DPR 2 soft targets after deployment.
 - Stage 9.6.2 — Replaced the temporary Admin Dashboard login preview with an authenticated screenshot of the Products page and updated the alt text. Retained the current AquaTrack presentation, including the mobile overlay on larger screens.
 - Stage 9.6 — Optional audio rejected. No audio will be added.
 - Stage 9.5 — Completed the portrait quality assessment. Retained the original monochrome photograph and existing image styling without changes.

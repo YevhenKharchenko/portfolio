@@ -45,7 +45,7 @@ export const projects = [
     image: {
       src: "/images/projects/page-index.webp",
       width: 1425,
-      smallerWidths: [475, 855],
+      smallerWidths: [475, 760, 855, 1140],
       height: 900,
       alt: "Page Index catalogue with search, layout filters and a grid of landing page previews.",
     },
@@ -71,7 +71,7 @@ export const projects = [
     image: {
       src: "/images/projects/aqua-track.webp",
       width: 1440,
-      smallerWidths: [480, 832],
+      smallerWidths: [480, 832, 1088],
       height: 900,
       alt: "AquaTrack welcome screen with tracker and sign-in buttons beside a photo of a woman drinking water.",
     },
