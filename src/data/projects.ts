@@ -22,6 +22,7 @@ export type Project = {
   category: string;
   role: string;
   description: string;
+  note?: string;
   technologies: string[];
   featured: boolean;
   image: ProjectImage;
@@ -39,7 +40,7 @@ export const projects = [
     category: "Developer Tooling",
     role: "Creator & Developer",
     description:
-      "Built a searchable catalogue of nearly 300 commercial landing pages to streamline my development workflow. Implemented automated layout analysis, structural classification and an MCP server for finding similar implementations.",
+      "Built a searchable catalogue of nearly 300 commercial landing pages I developed. Automated layout analysis and classification, and built an MCP server that helps coding agents find similar pages by layout, section structure and navigation.",
     technologies: ["TypeScript", "Vite", "Playwright", "Sharp", "MCP"],
     featured: true,
     image: {
@@ -101,6 +102,7 @@ export const projects = [
     title: "Admin Dashboard",
     category: "Personal Project",
     role: "Full-Stack Developer",
+    note: "Demo credentials available in the frontend README.",
     description:
       "Independently developed a full-stack pharmacy management dashboard with inventory and supplier management, order tracking, authentication, server-side filtering and interactive API documentation.",
     technologies: ["React", "Redux Toolkit", "Node.js", "Express", "MongoDB"],
@@ -132,7 +134,7 @@ export const projects = [
     category: "Commercial Project",
     role: "Frontend Developer",
     description:
-      "Collaborated with a multidisciplinary team to deliver a honey storefront for a commercial client. Implemented Redux state management and shopping cart functionality.",
+      "Implemented the shopping cart and Redux state management for a commercial honey storefront as part of a team of seven developers.",
     technologies: ["React", "Redux", "Swiper"],
     featured: false,
     image: {

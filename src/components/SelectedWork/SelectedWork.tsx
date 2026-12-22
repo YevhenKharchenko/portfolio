@@ -94,6 +94,7 @@ function FeaturedProject({ project }: { project: Project }) {
         <p>{description}</p>
         <Technologies technologies={project.technologies} />
         <ProjectLinks project={project} />
+        {project.note && <p className={styles.note}>{project.note}</p>}
       </div>
     </article>
   );

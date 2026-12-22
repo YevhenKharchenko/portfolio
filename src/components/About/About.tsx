@@ -39,7 +39,7 @@ export function About() {
           </p>
           <ul>
             <li>
-              Built nearly 300 landing pages from professional client designs
+              Built nearly 300 responsive landing pages from client designs
               since 2025.
             </li>
             <li>

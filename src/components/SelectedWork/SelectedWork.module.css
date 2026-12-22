@@ -103,6 +103,11 @@
   font-weight: 500;
 }
 
+.note {
+  font-size: var(--font-small);
+  text-wrap: balance;
+}
+
 .links a {
   display: inline-flex;
   min-height: 44px;

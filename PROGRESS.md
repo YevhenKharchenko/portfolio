@@ -1,6 +1,8 @@
 # Progress
 
-- Current stage — Stage 9 (Creative enhancements) complete. Next is Stage 10 — Final pre-release audit.
+- Current stage — Stage 10.1 (Professional content, recruiter experience and SEO) complete. Next is Stage 10.2 — Accessibility, responsive behavior and cross-browser verification.
+- Stage 10.1.1 — Approved the revised Page Index, Experience and Bee and Hornet copy, Admin Dashboard demo credentials note and search description.
+- Stages 10.1.2–10.1.3 — Approved Candidate B (1200 × 630 PNG) as the shared Open Graph and Twitter large-card image at `public/social-preview.png`. Both cards reuse the page title and description. Image tags are omitted until the production origin is configured.
 - Stage 9.7 — The creative implementation and production performance audit passed independent review. Controlled tests did not reproduce the severe startup slowdown or show a consistent benefit from disabling the canvas. Retained the existing initialization.
 - Responsive previews — Added Page Index 760w and 1140w and AquaTrack 1088w, bringing seven previews to 23 WebP variants. Page Index transfer fell from 105,338 to 86,873 bytes at Lighthouse mobile dimensions.
 - Final Lighthouse mobile medians — Performance 94, Accessibility, Best Practices and SEO 100 each, FCP and Speed Index 917 ms, LCP 2,918 ms, TBT 107 ms and CLS 0.
@@ -26,4 +28,4 @@
 - Project data — Added six ordered projects in `src/data/projects.ts` with three featured entries, labeled repository links and an optional mobile preview for AquaTrack.
 - Completed milestones — Design system, responsive header, static hero and five audit fixes covering text scaling, sticky offsets, skip navigation, theme color and touch targets.
 - Project research — Reviewed six projects and prepared seven verified WebP previews in `public/images/projects/`. Original PNGs remain outside the repository.
-- After deployment — Add the live portfolio URL to the resume PDF.
+- Stage 11 — Set `PORTFOLIO_ORIGIN` to the final HTTPS origin before building. Add the canonical URL and Open Graph page URL using that origin. After deployment, verify public social previews and the LinkedIn destination, add the live portfolio URL to the resume PDF and reassess the performance targets above.

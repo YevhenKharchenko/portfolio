@@ -15,9 +15,28 @@ export const viewport: Viewport = {
   themeColor: "#08090A",
 };
 
+const title = "Yevhen Kharchenko — Full-Stack Developer";
+const description =
+  "Yevhen Kharchenko is a Full-Stack Developer based in Kharkiv, Ukraine. Explore his TypeScript, React and Node.js projects and commercial experience.";
+
+const origin = process.env.PORTFOLIO_ORIGIN;
+const images = origin
+  ? [
+      {
+        url: new URL("/social-preview.png", origin),
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: title,
+      },
+    ]
+  : undefined;
+
 export const metadata: Metadata = {
-  title: "Yevhen Kharchenko — Full-Stack Developer",
-  description: "Personal portfolio of Yevhen Kharchenko, Full-Stack Developer.",
+  title,
+  description,
+  openGraph: { type: "website", title, description, images },
+  twitter: { card: "summary_large_image", title, description, images },
 };
 
 export default function RootLayout({
