@@ -20,6 +20,7 @@ const description =
   "Yevhen Kharchenko is a Full-Stack Developer based in Kharkiv, Ukraine. Explore his TypeScript, React and Node.js projects and commercial experience.";
 
 const origin = process.env.PORTFOLIO_ORIGIN;
+const pageUrl = origin ? new URL("/", origin) : undefined;
 const images = origin
   ? [
       {
@@ -35,7 +36,8 @@ const images = origin
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { type: "website", title, description, images },
+  alternates: pageUrl ? { canonical: pageUrl } : undefined,
+  openGraph: { type: "website", url: pageUrl, title, description, images },
   twitter: { card: "summary_large_image", title, description, images },
 };
 

@@ -1,6 +1,6 @@
 # Progress
 
-- Current stage — Stage 10.3 complete. Stage 11 — Deployment is next.
+- Stage 11 — Portfolio deployed at [yevhenkharchenko.vercel.app](https://yevhenkharchenko.vercel.app/). Release preparation complete. The root canonical and Open Graph URLs use PORTFOLIO_ORIGIN. The README and single-page résumé now link to the portfolio. These follow-up edits are local.
 - Stage 10.3 — No publication blockers found in the Next.js and npm configuration, ignore rules or source checks for debug code and placeholders. At review, main was five commits ahead of the local origin/main reference. Include the six approved uncommitted implementation changes and this log when publishing to GitHub for Vercel. PORTFOLIO_ORIGIN is the only application environment variable and enables absolute social image URLs.
 - Stage 10.2 — Accessibility, responsive and cross-browser review complete. Stage 10.2.1 corrections approved for oversized headers, navigation and email copying without JavaScript, and duplicate Back to top keyboard stops.
 - Stage 10.1.1 — Approved the revised Page Index, Experience and Bee and Hornet copy, Admin Dashboard demo credentials note and search description.
@@ -30,4 +30,4 @@
 - Project data — Added six ordered projects in `src/data/projects.ts` with three featured entries, labeled repository links and an optional mobile preview for AquaTrack.
 - Completed milestones — Design system, responsive header, static hero and five audit fixes covering text scaling, sticky offsets, skip navigation, theme color and touch targets.
 - Project research — Reviewed six projects and prepared seven verified WebP previews in `public/images/projects/`. Original PNGs remain outside the repository.
-- Stage 11 — Set `PORTFOLIO_ORIGIN` to the final HTTPS origin before building. Add the canonical URL and Open Graph page URL using that origin. After deployment, verify public social previews and the LinkedIn destination, add the live portfolio URL to the resume PDF and reassess the performance targets above.
+- Remaining verification — Confirm PORTFOLIO_ORIGIN is set to the production origin in Vercel. After publishing these changes, check live metadata, social previews, résumé links and the LinkedIn destination. Reassess the performance targets above. Manual checks remain for Safari, physical touch devices, monitor changes, screen readers, Windows high contrast and foreground Firefox focus indicators.
